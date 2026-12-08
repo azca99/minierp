@@ -1,0 +1,6 @@
+clientes [#id, nombre, nif, email, telefono, direccion, fecha_alta, activo]
+productos [#id, sku, nombre, precio_base, iva, descripcion, stock, activo, -id_categoria]
+estados [#id, codigo, nombre, descripcion]
+categorias [#id, nombre, descripcion]
+pedidos [#id, fecha, total, observaciones, -id_cliente, -id_estado]
+lineas_pedido [#id, cantidad, precio_aplicado, iva_aplicado, descuento, -id_pedido, -id_producto]
