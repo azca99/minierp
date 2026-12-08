@@ -39,3 +39,22 @@ La separación entre Pedido y LineaPedido permite almacenar varios productos en 
 #### Ampliación del modelo
 
 Respecto al modelo propuesto inicialmente, se incorpora la entidad Categoria para facilitar la organización del catálogo. También se añaden atributos que permiten consultar las existencias de los productos, aplicar descuentos, registrar observaciones y desactivar clientes o productos sin eliminar sus registros históricos.
+
+
+### 1.2. Diagrama entidad-relación
+
+Para representar gráficamente el modelo de datos se ha utilizado yEd, empleando rectángulos para las entidades, óvalos para los atributos y rombos para las relaciones.
+
+![Diagrama entidad-relación](docs/modelo_er.jpg)
+
+#### Criterios de representación
+
+- Las claves primarias se identifican mediante el símbolo `#`.
+- Las claves foráneas se identifican mediante el símbolo `-`.
+- Las cardinalidades indican el número mínimo y máximo de instancias
+  de una entidad que pueden relacionarse con una instancia de la otra.
+
+Aunque en un modelo entidad-relación conceptual no es necesario representar explícitamente las claves foráneas, ya que las relaciones
+entre entidades recogen esta información, se han incluido para facilitar la posterior implementación del modelo en la base de datos.
+
+Se ha establecido una cardinalidad mínima de cero líneas por pedido, puesto que un pedido en estado BORRADOR puede crearse antes de incorporar los productos que lo componen.
