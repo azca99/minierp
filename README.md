@@ -58,3 +58,61 @@ Aunque en un modelo entidad-relación conceptual no es necesario representar exp
 entre entidades recogen esta información, se han incluido para facilitar la posterior implementación del modelo en la base de datos.
 
 Se ha establecido una cardinalidad mínima de cero líneas por pedido, puesto que un pedido en estado BORRADOR puede crearse antes de incorporar los productos que lo componen.
+
+
+## Fase 2. Implementación en Django
+
+### 2.1. Estructura del proyecto
+
+Para el desarrollo del MiniERP se ha utilizado Python 3.14.3 y Django 6.1.4, empleando UV como gestor de dependencias y del entorno virtual.
+
+Se ha creado un proyecto Django denominado `minierp` y dos aplicaciones para organizar los modelos según su naturaleza:
+
+- **core:** destinada a los datos maestros (Cliente, Producto, Estado y Categoria).
+- **ventas:** destinada a los datos transaccionales (Pedido y LineaPedido).
+
+Ambas aplicaciones se han registrado en el apartado `INSTALLED_APPS` del archivo `settings.py`.
+
+#### Estructura de directorios
+
+```text
+minierp/
+├── core/
+│   ├── admin.py
+│   └── models.py
+├── ventas/
+│   ├── admin.py
+│   └── models.py
+├── minierp/
+│   ├── settings.py
+│   └── urls.py
+├── docs/
+├── .env.example
+├── .gitignore
+├── .python-version
+├── manage.py
+├── pyproject.toml
+├── uv.lock
+└── README.md
+```
+
+#### Configuración del proyecto
+
+- Base de datos SQLite.
+- Idioma español y zona horaria Atlantic/Canary.
+- Configuración de las variables SECRET_KEY y DEBUG mediante un archivo `.env`, utilizando la librería python-decouple.
+- Archivo .env.example con la estructura del archivo .env funcional.
+- Configuración del archivo `.gitignore` para excluir el entorno virtual, la base de datos local y el archivo de variables de entorno.
+
+#### Comprobación del funcionamiento
+
+Se han realizado las migraciones iniciales y se ha iniciado el servidor de desarrollo mediante los siguientes comandos:
+
+```bash
+uv run python manage.py migrate
+uv run python manage.py runserver
+```
+
+Se comprueba que Django funciona correctamente accediendo a http://127.0.0.1:8000/.
+
+![Comprobación del funcionamiento de Django](docs/django_inicio.png)
