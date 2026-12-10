@@ -116,3 +116,80 @@ uv run python manage.py runserver
 Se comprueba que Django funciona correctamente accediendo a http://127.0.0.1:8000/.
 
 ![Comprobación del funcionamiento de Django](docs/django_inicio.png)
+
+
+### 2.2. Definición de modelos
+
+Se han implementado las seis entidades definidas en la fase de análisis en los archivos `models.py` de las aplicaciones `core` y `ventas`.
+
+Se han utilizado las claves primarias que genera automáticamente Django y se han establecido las relaciones entre las entidades mediante ForeignKey.
+
+#### Modificación del modelo inicial
+
+Durante la implementación se ha decidido eliminar el atributo nombre de la entidad Estado, ya que resulta redundante al utilizar la opción choices en el campo codigo. Esta opción permite establecer los valores posibles del estado y sus correspondientes denominaciones.
+
+Se ha actualizado el diagrama entidad-relación y el modelo relacional para reflejar dicha modificación.
+
+#### Políticas de borrado
+
+| Relación | Política | Justificación |
+|---|---|---|
+| Cliente - Pedido | RESTRICT | Impide eliminar clientes con pedidos asociados. |
+| Estado - Pedido | RESTRICT | Impide eliminar estados asociados a pedidos. |
+| Categoria - Producto | RESTRICT | Impide eliminar categorías con productos asociados. |
+| Producto - LineaPedido | RESTRICT | Permite conservar el histórico de ventas. |
+| Pedido - LineaPedido | CASCADE | Elimina las líneas asociadas al eliminar su pedido. |
+
+#### Restricciones de integridad
+
+Se han establecido restricciones UNIQUE en los atributos nif de Cliente, sku de Producto, codigo de Estado y nombre de Categoria, evitando así la existencia de registros duplicados en dichos campos.
+
+También se han establecido restricciones CHECK mediante la opción constraints de la clase Meta, garantizando que los precios y las existencias no sean negativos, que las cantidades de las líneas de pedido sean superiores a cero y que los porcentajes de IVA y descuento se encuentren entre 0 y 100.
+
+#### Migraciones
+
+Una vez definidos los modelos, se han generado y aplicado las migraciones mediante los siguientes comandos:
+
+```bash
+uv run python manage.py makemigrations
+uv run python manage.py migrate
+```
+
+Posteriormente, se ha comprobado que todas las migraciones se han aplicado correctamente y que no existen cambios pendientes.
+
+```bash
+uv run python manage.py showmigrations
+uv run python manage.py makemigrations --check
+```
+
+#### Comprobaciones de integridad
+
+Mediante la consola interactiva de Django y su ORM se han realizado distintas operaciones para comprobar el funcionamiento de las restricciones y las políticas de borrado.
+
+##### Restricción UNIQUE
+
+Se comprueba que es posible crear una categoría, pero no introducir otra con el mismo nombre.
+
+![Registro válido](docs/check_unique.png)
+
+![Error de integridad UNIQUE](docs/check_unique_error.png)
+
+##### Restricción CHECK
+
+Se comprueba que una línea de pedido admite cantidades superiores a cero, pero rechaza aquellas que no cumplen esta condición.
+
+![Cantidad válida](docs/check_cantidad_positiva.png)
+
+![Error de integridad CHECK](docs/check_cantidad_positiva_error.png)
+
+##### Política de borrado RESTRICT
+
+Se comprueba que no es posible eliminar un registro maestro cuando existen registros que hacen referencia a él.
+
+![Comprobación RESTRICT](docs/on_delete_restrict.png)
+
+##### Política de borrado CASCADE
+
+Se comprueba que, al eliminar un pedido, también se eliminan sus correspondientes líneas de pedido.
+
+![Comprobación CASCADE](docs/on_delete_cascade.png)
