@@ -193,3 +193,99 @@ Se comprueba que no es posible eliminar un registro maestro cuando existen regis
 Se comprueba que, al eliminar un pedido, también se eliminan sus correspondientes líneas de pedido.
 
 ![Comprobación CASCADE](docs/on_delete_cascade.png)
+
+
+## 3. Panel de administración
+
+### 3.1. Registro de modelos
+
+Se han registrado los seis modelos en los archivos `admin.py` de las aplicaciones `core` y `ventas`, permitiendo realizar operaciones de creación, consulta, modificación y eliminación de registros desde el panel de administración que proporciona Django.
+
+Para acceder al panel se ha creado un superusuario mediante el siguiente comando:
+
+```bash
+uv run python manage.py createsuperuser
+```
+
+![Panel de administración](docs/admin_inicio.png)
+
+### Personalización del panel
+
+Se ha personalizado la administración de cada entidad mediante clases que heredan de ModelAdmin y el decorador @admin.register.
+
+Para mejorar la visualización y gestión de los registros se han utilizado los siguientes atributos:
+
+- `list_display`: establece los campos que se muestran en el listado.
+- `search_fields`: permite realizar búsquedas a través de determinados campos.
+- `list_filter`: permite filtrar los registros según determinados criterios.
+- `ordering`: establece el orden predeterminado de los registros.
+
+También se ha utilizado la sintaxis de doble guion bajo (`__`) para acceder a atributos de entidades relacionadas mediante claves foráneas.
+
+#### Listado de clientes
+
+![Listado de clientes](docs/admin_clientes.png)
+
+#### Listado de productos
+
+![Listado de productos](docs/admin_productos.png)
+
+### Gestión de líneas de pedido
+
+Para facilitar la creación y modificación de pedidos se ha implementado una clase que hereda de TabularInline, permitiendo gestionar las líneas de pedido desde el propio formulario de Pedido.
+
+Esta funcionalidad aprovecha la relación 1:N existente entre ambas entidades y permite introducir varios productos en un pedido sin necesidad de acceder a formularios independientes.
+
+![Gestión de líneas de pedido](docs/admin_pedido_inline.png)
+
+### Comprobación del funcionamiento
+
+Se han introducido distintos registros de prueba desde el panel de administración para comprobar el funcionamiento de los formularios, las relaciones entre entidades, los buscadores, los filtros y la creación de pedidos con sus correspondientes líneas.
+
+![Listado de pedidos](docs/admin_pedidos.png)
+
+Con ello se finaliza la implementación de la primera versión del MiniERP.
+
+
+## 4. Instalación y ejecución del proyecto
+
+### 4.1. Clonar el repositorio
+
+```bash
+git clone https://github.com/azca99/minierp.git
+cd minierp
+```
+
+### 4.2. Instalar las dependencias
+
+```bash
+uv sync
+```
+
+### 4.3. Configurar las variables de entorno
+
+Crear un archivo `.env` a partir del archivo `.env.example` y configurar las variables de entorno correspondientes.
+
+### 4.4. Aplicar las migraciones
+
+```bash
+uv run python manage.py migrate
+```
+
+### 4.5. Crear un superusuario
+
+```bash
+uv run python manage.py createsuperuser
+```
+
+### 4.6. Iniciar el servidor
+
+```bash
+uv run python manage.py runserver
+```
+
+El panel de administración estará disponible en:
+
+http://127.0.0.1:8000/admin/
+
+La base de datos se genera localmente y no se incluye en el repositorio.
